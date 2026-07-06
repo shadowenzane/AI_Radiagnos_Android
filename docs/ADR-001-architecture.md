@@ -9,7 +9,6 @@ RadAtlas 桌面版（PyQt5）已实现 AI_helper 模块，支持多家大模型�
 现需将"AI 辅助诊断"能力下沉到移动端，目标平台覆盖：
 - **Android**
 - **iOS**
-- **HarmonyOS（鸿蒙）**
 
 并需要满足以下功能性需求：
 1. 提供 AI 大模型 API 配置接口（多模型并存，1–3 个并行查询）
@@ -22,16 +21,15 @@ RadAtlas 桌面版（PyQt5）已实现 AI_helper 模块，支持多家大模型�
 
 ### 1. 技术栈：Flutter (Dart)
 
-| 候选方案 | Android | iOS | HarmonyOS | 三端一致 | 结论 |
-|----------|---------|-----|-----------|----------|------|
-| **Flutter** | ✅ 一等支持 | ✅ 一等支持 | ✅ 华为官方维护 `flutter_flutter_ohos` 分支 | ✅ 单代码库 | **采用** |
-| React Native | ✅ | ✅ | ⚠️ 仅社区 RNOH，不成熟 | ❌ | 排除 |
-| uni-app x | ✅ | ✅ | ✅ | ⚠️ JS Bridge 性能折损 | 排除 |
-| Kotlin Multiplatform | ✅ | ✅ | ❌ 需大量额外工作 | ❌ | 排除 |
+| 候选方案 | Android | iOS | 双端一致 | 结论 |
+|----------|---------|-----|----------|------|
+| **Flutter** | ✅ 一等支持 | ✅ 一等支持 | ✅ 单代码库 | **采用** |
+| React Native | ✅ | ✅ | ⚠️ JS Bridge 性能折损 | 排除 |
+| uni-app x | ✅ | ✅ | ⚠️ JS Bridge 性能折损 | 排除 |
+| Kotlin Multiplatform | ✅ | ✅ | ⚠️ iOS 端需额外工作 | 排除 |
 
 **理由**：
-- 华为官方在 OpenHarmony 生态中维护了 `flutter_flutter_ohos`，HarmonyOS 打包路径成熟
-- 单一代码库覆盖三端，UI 一致
+- 单一代码库覆盖双端，UI 一致
 - Dart 强类型 + AOT，性能优于 RN/uni-app
 - 项目作者已熟悉桌面端 Python，Dart 语法相近，迁移成本低
 
@@ -74,7 +72,7 @@ lib/
 - 选 `provider` 而非 Riverpod/Bloc，理由：
   - 项目规模中等，Provider 足够
   - 学习曲线低，作者 Python 背景，Provider 模式接近 MVC
-  - 三端一致行为
+  - 双端一致行为
 - 配置数据通过 `ChangeNotifier` 在设置页修改后通知主页刷新
 
 ### 4. 配置存储策略
@@ -82,13 +80,13 @@ lib/
 | 数据类型 | 存储位置 | 理由 |
 |----------|----------|------|
 | AI 提供商列表、模型名、enabled 标志、自定义 URL | `shared_preferences` (JSON 字符串) | 非敏感，需快速读取 |
-| **API Key**（所有 AI / 知识库） | `flutter_secure_storage` | iOS Keychain / Android Keystore / 鸿蒙 HUKS |
+| **API Key**（所有 AI / 知识库） | `flutter_secure_storage` | iOS Keychain / Android Keystore |
 | 知识库 bot_id / endpoint_id / corpus_id | `shared_preferences` | 非敏感标识 |
 | 诊断历史（可选） | `sqflite`（后期） | 需要查询的结构化数据 |
 
 ### 5. 网络层
 
-- 使用 `http` 包（轻量，鸿蒙兼容性好）
+- 使用 `http` 包（轻量）
 - 兼容两种 API 协议：
   - `chat_completions`：OpenAI 兼容（DeepSeek/OpenAI/智谱/通义）
   - `responses`：豆包 Responses API（不同的 payload 与响应解析）
@@ -138,14 +136,13 @@ lib/
 ## Consequences
 
 ### 优势
-- ✅ 单代码库三端覆盖，维护成本最低
+- ✅ 单代码库双端覆盖，维护成本最低
 - ✅ feature-first 结构，新增特性不破坏既有模块
 - ✅ 配置分层存储，API Key 不泄漏
 - ✅ 服务层与桌面版 `ai_helper.py` 一一对应，便于同步迭代
 
 ### 代价
-- ⚠️ HarmonyOS 端需要使用华为官方 `flutter_flutter_ohos` 分支构建，开发者需熟悉 DevEco Studio
-- ⚠️ Flutter 不支持真正的"原生 UI"，三端 UI 完全一致（这通常是优点，但对要求平台原生体验的用户是缺点）
+- ⚠️ Flutter 不支持真正的"原生 UI"，双端 UI 完全一致（这通常是优点，但对要求平台原生体验的用户是缺点）
 - ⚠️ Dart 生态相比 Python 偏薄，某些高级 NLP 工具需自行实现
 
 ### 反转成本
@@ -154,4 +151,3 @@ lib/
 
 ## 参考
 - 桌面版原型：`D:\codes\RadAtlas_Desktop-master\ai_helper.py`
-- 鸿蒙 Flutter 分支：https://gitcode.com/openharmony-sig/flutter_flutter

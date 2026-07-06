@@ -98,7 +98,7 @@ class _AboutSection extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 13, color: scheme.onSurfaceVariant)),
                 const SizedBox(height: 4),
-                Text('三端通用（Android / iOS / HarmonyOS）',
+                Text('Android / iOS',
                     style: TextStyle(
                         fontSize: 12, color: scheme.onSurfaceVariant)),
               ],

@@ -1,10 +1,10 @@
 # AI_Radiagnos — 项目概览
 
 ## 已完成工作
-基于桌面版 `D:\codes\RadAtlas_Desktop-master\ai_helper.py` 原型，规划并实现了一个跨平台（Android / iOS / HarmonyOS）的 Flutter 移动端 AI 影像辅助诊断 App。
+基于桌面版 `D:\codes\RadAtlas_Desktop-master\ai_helper.py` 原型，规划并实现了一个跨平台（Android / iOS）的 Flutter 移动端 AI 影像辅助诊断 App。
 
 ## 技术选型决策
-**采用 Flutter (Dart)** — 三端单代码库，鸿蒙有华为官方 `flutter_flutter_ohos` 分支支持。
+**采用 Flutter (Dart)** — 双端单代码库。
 详见 `docs/ADR-001-architecture.md`。
 
 ## 架构分层（feature-first + 三层架构）
@@ -19,7 +19,7 @@
 | 文件 | 作用 |
 |------|------|
 | `lib/core/constants.dart` | 8 家 AI 提供商 + 3 家知识库 + Prompt 模板 |
-| `lib/core/secure_storage.dart` | API Key 加密存储（iOS Keychain / Android Keystore / 鸿蒙 HUKS） |
+| `lib/core/secure_storage.dart` | API Key 加密存储（iOS Keychain / Android Keystore） |
 | `lib/core/theme.dart` | 5 种主题色预设 + 3 种字体族 + 4 档字号缩放 |
 | `lib/core/theme_prefs.dart` | ThemePrefs：主题/字体/字号持久化（ChangeNotifier） |
 | `lib/features/diagnosis/services/llm_service.dart` | 兼容 chat_completions / responses / gemini 三种 API 协议 |
@@ -42,12 +42,10 @@ flutter pub get
 flutter run                  # 调试
 flutter build apk --release  # Android 打包
 ```
-鸿蒙打包详见 `README.md` 的"HarmonyOS 打包指引"。
 
 ## 已知限制
 - 诊断历史未持久化（关闭页面即丢失）
 - LLM 未走流式输出（SSE）
-- HarmonyOS 端未实机测试（代码层兼容，需在 DevEco Studio 完成签名）
 - 报告模板暂未支持 PDF / Word 导出
 
 ## v1.2 Bug 修复与流程优化（2026-06-22）
@@ -88,7 +86,6 @@ flutter build apk --release  # Android 打包
 ## 打包
 - **Web**: `flutter build web --release` → `build/web/`（最快，即时预览）
 - **Android**: `flutter build apk --release` 或 `powershell -File scripts/build_android.ps1`（详见 `docs/PACKAGING.md`）
-- **HarmonyOS**: `OHOS_FLUTTER=路径 bash scripts/build_harmony.sh`（详见 `docs/PACKAGING.md`）
 - 详见 `docs/QUICKSTART.md` 快速开始指南
 
 ## 编译验证

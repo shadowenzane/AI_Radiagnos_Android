@@ -1,13 +1,13 @@
-# AI_Radiagnos — AI 影像辅助诊断（三端通用）
+# AI_Radiagnos — AI 影像辅助诊断
 
-AI_Radiagnos 移动端，将桌面版 `ai_helper.py` 的"多 AI 模型 + 多知识库"影像辅助诊断能力下沉到 **Android / iOS / HarmonyOS** 三端。
+AI_Radiagnos 移动端，将桌面版 `ai_helper.py` 的"多 AI 模型 + 多知识库"影像辅助诊断能力下沉到 **Android / iOS** 双端。
 
 ## ✨ 功能特性
 
 ### 1. AI 大模型配置
 - 内置支持 8 家大模型：DeepSeek、豆包(火山引擎)、OpenAI、智谱 GLM、通义千问、Kimi、小米 MiMo、Google Gemini
 - 多账号多模型并存（同一提供商可配置多个 API Key）
-- API Key 通过系统安全存储加密（iOS Keychain / Android Keystore / 鸿蒙 HUKS）
+- API Key 通过系统安全存储加密（iOS Keychain / Android Keystore）
 
 ### 2. 知识库配置
 - 支持三类知识库：腾讯 IMA、火山方舟、Google NotebookLM
@@ -35,9 +35,9 @@ AI_Radiagnos 移动端，将桌面版 `ai_helper.py` 的"多 AI 模型 + 多知�
 
 | 维度 | 选择 | 理由 |
 |------|------|------|
-| 框架 | Flutter (Dart) | Android/iOS 一等支持；鸿蒙有华为官方 `flutter_flutter_ohos` 分支 |
+| 框架 | Flutter (Dart) | Android/iOS 一等支持 |
 | 状态管理 | Provider | 学习曲线低，匹配项目规模 |
-| 网络 | http | 轻量、鸿蒙兼容 |
+| 网络 | http | 轻量 |
 | 持久化 | shared_preferences + flutter_secure_storage | 非敏感配置 + 加密 API Key |
 | 三方 | equatable / uuid / url_launcher / flutter_markdown | 不可变模型 / 唯一 ID / 跳转链接 / Markdown 渲染 |
 
@@ -74,7 +74,7 @@ AI_Radiagnos/
 ### 环境准备
 - Flutter SDK ≥ 3.13
 - Dart SDK ≥ 3.0
-- Android Studio（Android 构建）或 Xcode（iOS 构建）或 DevEco Studio（HarmonyOS 构建）
+- Android Studio（Android 构建）或 Xcode（iOS 构建）
 
 ### 安装依赖
 ```bash
@@ -100,47 +100,7 @@ flutter build appbundle --release   # 上架 Google Play 用
 
 # iOS
 flutter build ipa --release
-
-# HarmonyOS（需先切换到华为 flutter_flutter_ohos 分支）
-# 详见下方"HarmonyOS 打包"
 ```
-
-## 🔧 HarmonyOS 打包指引
-
-Flutter 鸿蒙构建需要使用华为官方维护的 `flutter_flutter_ohos` 分支。
-
-### 1. 安装鸿蒙 Flutter SDK
-```bash
-# 克隆华为官方 Flutter 鸿蒙分支
-git clone https://gitcode.com/openharmony-sig/flutter_flutter.git
-cd flutter_flutter
-git checkout ohos-dev
-
-# 设置 FLUTTER_ROOT 并加入 PATH
-export FLUTTER_ROOT=$(pwd)
-export PATH=$FLUTTER_ROOT/bin:$PATH
-
-# 验证
-flutter --version   # 应能看到 "ohos" channel
-```
-
-### 2. 安装 DevEco Studio
-从华为开发者官网下载并安装 DevEco Studio（鸿蒙官方 IDE），用于打包 hap/hsp。
-
-### 3. 生成鸿蒙工程
-```bash
-# 在项目根目录执行
-flutter create --platforms ohos .
-```
-该命令会在 `ohos/` 目录生成鸿蒙原生工程壳。
-
-### 4. 打包
-```bash
-flutter build hap --release    # 生成 .hap 包
-```
-或在 DevEco Studio 中打开 `ohos/` 目录，使用 IDE 的"Build → Build Hap(s)/APP(s)"完成签名与上架包构建。
-
-> ⚠️ 鸿蒙端首次需要配置签名证书（DevEco Studio → File → Project Structure → Signing Configs）。
 
 ## 📋 使用指南
 
@@ -183,8 +143,7 @@ flutter build hap --release    # 生成 .hap 包
 
 1. **未实现诊断历史持久化**：当前每次诊断结果仅在内存中，关闭结果页即丢失。如需保留可引入 `sqflite`。
 2. **未做流式输出**：LLM 响应为整段返回，未走 SSE/stream。长文本时会有 30–90 秒等待。
-3. **HarmonyOS 端未实机测试**：代码层兼容鸿蒙，但实际打包需用户在 DevEco Studio 中完成签名。
-4. **Gemini API 走 generateContent**：与桌面版（PyQt5 走 OpenAI 兼容层）不同，移动端直接调 Gemini 原生接口，避免中转。
+3. **Gemini API 走 generateContent**：与桌面版（PyQt5 走 OpenAI 兼容层）不同，移动端直接调 Gemini 原生接口，避免中转。
 
 ## 📄 License
 私有项目，版权所有。

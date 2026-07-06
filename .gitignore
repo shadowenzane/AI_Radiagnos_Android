@@ -24,12 +24,6 @@ android/key.properties
 # VS Code
 .vscode/
 
-# 鸿蒙
-ohos/build/
-ohos/.cxx/
-ohos/local.properties
-ohos/oh_modules/
-
 # 敏感配置（API Key 走 SecureStorage，但保险起见也忽略）
 ai_config.json
 *.keystore
@@ -49,7 +43,6 @@ dist/
 
 # Flutter SDK（如下载到项目内）
 flutter-sdk/
-flutter_flutter_ohos/
 
 # 临时下载
 flutter.zip

@@ -117,10 +117,10 @@ packages:
     dependency: "direct main"
     description:
       name: equatable
-      sha256: "3e0141505477fd8ad55d6eb4e7776d3fe8430be8e497ccb1521370c3f21a3e2b"
+      sha256: "3bce007a596ff8b3119c45d68aaef631272537c03d30e5d4534dd24bf4c5eaa2"
       url: "https://pub.dev"
     source: hosted
-    version: "2.0.8"
+    version: "2.1.0"
   fake_async:
     dependency: transitive
     description:
@@ -379,11 +379,10 @@ packages:
   path_provider:
     dependency: "direct main"
     description:
-      path: "packages/path_provider/path_provider"
-      ref: "br_path_provider-v2.1.5_ohos"
-      resolved-ref: a32bc5c0d1be4411cd026bcf8bc0d9d85a491592
-      url: "https://gitcode.com/openharmony-tpc/flutter_packages.git"
-    source: git
+      name: path_provider
+      sha256: "50c5dd5b6e1aaf6fb3a78b33f6aa3afca52bf903a8a5298f53101fdaee55bbcd"
+      url: "https://pub.dev"
+    source: hosted
     version: "2.1.5"
   path_provider_android:
     dependency: transitive
@@ -409,15 +408,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.1"
-  path_provider_ohos:
-    dependency: transitive
-    description:
-      path: "packages/path_provider/path_provider_ohos"
-      ref: "br_path_provider-v2.1.5_ohos"
-      resolved-ref: a32bc5c0d1be4411cd026bcf8bc0d9d85a491592
-      url: "https://gitcode.com/openharmony-sig/flutter_packages.git"
-    source: git
-    version: "2.2.17"
   path_provider_platform_interface:
     dependency: transitive
     description:
@@ -485,10 +475,11 @@ packages:
   printing:
     dependency: "direct main"
     description:
-      path: "third_party/printing_ohos"
-      relative: true
-    source: path
-    version: "5.14.2"
+      name: printing
+      sha256: "689170c9ddb1bda85826466ba80378aa8993486d3c959a71cd7d2d80cb606692"
+      url: "https://pub.dev"
+    source: hosted
+    version: "5.14.3"
   provider:
     dependency: "direct main"
     description:
@@ -508,29 +499,26 @@ packages:
   share_plus:
     dependency: "direct main"
     description:
-      path: "packages/share_plus/share_plus"
-      ref: "br_share_plus-v10.1.1_ohos"
-      resolved-ref: "55de300a8627c55cd45ac86e6a26bcae8e0ca4cf"
-      url: "https://gitcode.com/openharmony-sig/flutter_plus_plugins.git"
-    source: git
-    version: "10.1.1"
+      name: share_plus
+      sha256: fce43200aa03ea87b91ce4c3ac79f0cecd52e2a7a56c7a4185023c271fbfa6da
+      url: "https://pub.dev"
+    source: hosted
+    version: "10.1.4"
   share_plus_platform_interface:
     dependency: transitive
     description:
-      path: "packages/share_plus/share_plus_platform_interface"
-      ref: "br_share_plus-v10.1.1_ohos"
-      resolved-ref: "55de300a8627c55cd45ac86e6a26bcae8e0ca4cf"
-      url: "https://gitcode.com/openharmony-sig/flutter_plus_plugins.git"
-    source: git
-    version: "5.0.1"
+      name: share_plus_platform_interface
+      sha256: cc012a23fc2d479854e6c80150696c4a5f5bb62cb89af4de1c505cf78d0a5d0b
+      url: "https://pub.dev"
+    source: hosted
+    version: "5.0.2"
   shared_preferences:
     dependency: "direct main"
     description:
-      path: "packages/shared_preferences/shared_preferences"
-      ref: "br_shared_preferences-v2.5.3_ohos"
-      resolved-ref: fe55435b1e08d45d08df648aef7c3ac32abdba44
-      url: "https://gitcode.com/openharmony-tpc/flutter_packages.git"
-    source: git
+      name: shared_preferences
+      sha256: "6e8bf70b7fef813df4e9a36f658ac46d107db4b4cfe1048b477d4e453a8159f5"
+      url: "https://pub.dev"
+    source: hosted
     version: "2.5.3"
   shared_preferences_android:
     dependency: transitive
@@ -556,15 +544,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.4.1"
-  shared_preferences_ohos:
-    dependency: transitive
-    description:
-      path: "packages/shared_preferences/shared_preferences_ohos"
-      ref: "br_shared_preferences-v2.5.3_ohos"
-      resolved-ref: fe55435b1e08d45d08df648aef7c3ac32abdba44
-      url: "https://gitcode.com/openharmony-tpc/flutter_packages.git"
-    source: git
-    version: "2.5.3"
   shared_preferences_platform_interface:
     dependency: transitive
     description:
@@ -653,11 +632,10 @@ packages:
   url_launcher:
     dependency: "direct main"
     description:
-      path: "packages/url_launcher/url_launcher"
-      ref: "br_url_launcher-v6.3.2_ohos"
-      resolved-ref: b9347f529059a5f6bc0b863e3a459a3db316f127
-      url: "https://gitcode.com/openharmony-tpc/flutter_packages.git"
-    source: git
+      name: url_launcher
+      sha256: f6a7e5c4835bb4e3026a04793a4199ca2d14c739ec378fdfe23fc8075d0439f8
+      url: "https://pub.dev"
+    source: hosted
     version: "6.3.2"
   url_launcher_android:
     dependency: transitive
@@ -691,15 +669,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.2.2"
-  url_launcher_ohos:
-    dependency: transitive
-    description:
-      path: "packages/url_launcher/url_launcher_ohos"
-      ref: "br_url_launcher-v6.3.2_ohos"
-      resolved-ref: b9347f529059a5f6bc0b863e3a459a3db316f127
-      url: "https://gitcode.com/openharmony-tpc/flutter_packages.git"
-    source: git
-    version: "6.3.2"
   url_launcher_platform_interface:
     dependency: transitive
     description:

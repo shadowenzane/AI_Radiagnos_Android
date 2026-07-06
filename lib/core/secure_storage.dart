@@ -4,10 +4,9 @@ import 'secure_storage_factory.dart';
 
 /// API Key 等敏感信息的安全存储（跨平台抽象）
 ///
-/// 三端实现：
+/// 平台实现：
 /// - iOS: Keychain（SecureStorageIo → flutter_secure_storage）
 /// - Android: EncryptedSharedPreferences + Keystore（SecureStorageIo → flutter_secure_storage）
-/// - HarmonyOS: 应用沙箱内 SharedPreferences（SecureStorageOhos，后备方案）
 /// - Web: flutter_secure_storage 的 web 实现（仅用于测试，非真正加密）
 class SecureStorage {
   static final SecureStorageBackend _backend = createSecureStorageBackend();
